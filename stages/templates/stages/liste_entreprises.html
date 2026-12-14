@@ -1,8 +1,13 @@
-<h1>Entreprise partenaire</h1>
-<ul>
-  {% for entreprise in entreprises %}
-  <li>{{ entreprise.nom }} — {{ entreprise.ville }}</li>
-  {% empty %}
-  <li>Aucune entreprise enregistrée pour le moment.</li>
-  {% endfor %}
-</ul>
+{% extends 'stages/base.html' %}
+
+{% block contenu %}
+  <h1>Entreprise partenaire</h1>
+  <ul>
+    {% for entreprise in entreprises %}
+    <li>{{ entreprise.nom }} — {{ entreprise.ville }}</li>
+    {% empty %}
+    <li>Aucune entreprise enregistrée pour le moment.</li>
+    {% endfor %}
+  </ul>
+{% endblock contenu %}
+  

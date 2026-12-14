@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'django_extensions',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -39,6 +40,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'stages'
 ]
+
+LOGIN_REDIRECT_URL = "stages:listes_offres"
+LOGOUT_REDIRECT_URL = "stages:listes_offres"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
