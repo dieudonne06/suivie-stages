@@ -5,9 +5,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block titre %} Suivie Stages {% endblock%}</title>
-    <link rel="stylesheet" href="{% static '/style.css' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
   </head>
   <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a href="/" class="logo">Stages</a>
+
+        <div class="links">
+          <a href="{% url 'stages:listes_offres' %}">Offres</a>
+          <a href="{% url 'stages:liste_entreprises' %}">Entreprise</a>
+        </div>
+        <div class="user">
+          {% if user.is_authenticated %}
+            <form action="{% url 'logout' %}" method="post">
+              {% csrf_token %}
+              <span>{{ user.username }}</span>
+              <button type="submit" class="btn btn-outline">Déconnexion</button>
+            </form>
+          {% else %}
+            <a href="{% url 'login' %}" class="btn">Connexion</a>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
     <main>{% block contenu %}{% endblock %}</main>
   </body>
 </html>

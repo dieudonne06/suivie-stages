@@ -1,4 +1,6 @@
+from django.contrib.postgres import constraints
 from django.db import models
+from django.db.models.constraints import UniqueConstraint
 
 from stages.models.offre import Offre
 from stages.models.etudiant import Etudiant
@@ -28,3 +30,6 @@ class Candidature(models.Model):
 
     class Meta:
         verbose_name = "candidature"
+        # constraints = [
+        #     UniqueConstraint(fields=["etudiant","offre"], name = "etudiant_offre_unique")
+        # ]

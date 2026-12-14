@@ -1,8 +1,14 @@
 from django.db import models
 from stages.models.personne import Personne
+from django.conf import settings
 
 
 class Etudiant(Personne):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, 
+        on_delete=models.PROTECT,
+        null=False
+    )
     matricule = models.CharField(max_length=20, unique=True)
     promotion = models.CharField(max_length=20)
     competences = models.ManyToManyField(

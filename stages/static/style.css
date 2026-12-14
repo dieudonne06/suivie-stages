@@ -273,3 +273,54 @@ a.badge:hover {
   color: #9ca3af;
   font-style: italic;
 }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  border-bottom: 1px solid #dde1ea;
+  font-family: system-ui, sans-serif;
+}
+
+.nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;          /* sur petit écran, les éléments passent à la ligne */
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #14213d;
+  text-decoration: none;
+  margin-right: auto;       /* pousse le reste à droite */
+}
+
+.links { display: flex; gap: 8px; }
+.links a {
+  color: #5b6477;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+.links a:hover { background: #eef1f7; color: #14213d; }
+
+.user form { display: flex; align-items: center; gap: 12px; margin: 0; }
+
+.btn {
+  background: #2f5bea;
+  color: #fff;
+  border: 1px solid #2f5bea;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-outline { background: transparent; color: #2f5bea; }
+.btn:hover { opacity: .85; }
+
