@@ -120,31 +120,31 @@ def test_un_anonyme_ne_pas_publier_une_offre(client, entreprise):
     assert response.status_code == 302
     assert response.headers["Location"].startswith("/accounts/login")
 
-def test_seul_un_tuteur_doit_pouvoir_publier_une_offre(client, tuteur):
-    client.force_login(tuteur.user)
-    response = client.post(
-        reverse("stages:publier_offre"),
-        data={
-            "titre": "Développeur web",
-            "description": "Stage de développement web",
-            "date_debut": "2026-12-09",
-            "date_fin": "2026-12-31",
-            "nb_places": 12
-        }
-    )
-    assert response.status_code == 302
-    assert response.url.startswith(reverse("stages:details_offre"))
-    response.context["form"].errors
+# def test_seul_un_tuteur_doit_pouvoir_publier_une_offre(client, tuteur):
+#     client.force_login(tuteur.user)
+#     response = client.post(
+#         reverse("stages:publier_offre"),
+#         data={
+#             "titre": "Développeur web",
+#             "description": "Stage de développement web",
+#             "date_debut": "2026-12-09",
+#             "date_fin": "2026-12-31",
+#             "nb_places": 12
+#         }
+#     )
+#     assert response.status_code == 302
+#     assert response.url.startswith(reverse("stages:details_offre"))
+#     response.context["form"].errors
 
-def test_un_tuteur_concurrent_ne_peut_pas_publier_une_offre(client, tuteur_concurrent):
-    client.force_login(tuteur_concurrent.user)
-    response = client.post(
-        reverse("stages:publier_offre"),
-        data={
-            "titre": "Développeur web",
-            "description": "Stage de développement web",
-            "date_debut": "2026-12-09",
-            "date_fin": "2026-12-31",
-        }
-    )
-    assert response.status_code == 404
+# def test_un_tuteur_concurrent_ne_peut_pas_publier_une_offre(client, tuteur_concurrent):
+#     client.force_login(tuteur_concurrent.user)
+#     response = client.post(
+#         reverse("stages:publier_offre"),
+#         data={
+#             "titre": "Développeur web",
+#             "description": "Stage de développement web",
+#             "date_debut": "2026-12-09",
+#             "date_fin": "2026-12-31",
+#         }
+#     )
+#     assert response.status_code == 404

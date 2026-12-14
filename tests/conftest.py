@@ -6,6 +6,7 @@ from django.contrib.auth.models import User
 from stages.models import Competence, Entreprise, Etudiant, Offre
 from stages.models.tuteur_entreprise import TuteurEntreprise
 from django.contrib.auth.models import Group, Permission, User
+from stages.models.stage import Stage
 
 
 
