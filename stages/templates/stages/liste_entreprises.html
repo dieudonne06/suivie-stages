@@ -1,18 +1,8 @@
-{% extends "stages/base.html" %}
-
-{% block titre %}Entreprises partenaires{% endblock %}
-
-{% block contenu %}
-  <h1>Entreprises partenaires</h1>
-
-  <ul>
-    {% for entreprise in entreprises %}
-      <li>
-        <a href="{% url 'stages:detail_entreprise' entreprise.pk %}">{{ entreprise.nom }}</a>
-        — {{ entreprise.ville }} ({{ entreprise.secteur }})
-      </li>
-    {% empty %}
-      <li class="discret">Aucune entreprise enregistrée pour le moment.</li>
-    {% endfor %}
-  </ul>
-{% endblock %}
+<h1>Entreprise partenaire</h1>
+<ul>
+  {% for entreprise in entreprises %}
+  <li>{{ entreprise.nom }} — {{ entreprise.ville }}</li>
+  {% empty %}
+  <li>Aucune entreprise enregistrée pour le moment.</li>
+  {% endfor %}
+</ul>

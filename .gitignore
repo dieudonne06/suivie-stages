@@ -1,16 +1,11 @@
-# Environnement et dépendances
-.venv/
+# Python-generated files
 __pycache__/
-*.py[cod]
-
-# Base de données locale
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
 db.sqlite3
-db.sqlite3-journal
 
-# Outils
-.pytest_cache/
-.ruff_cache/
-.coverage
-
-# Fichiers statiques collectés
-/staticfiles/
+# Virtual environments
+.venv
