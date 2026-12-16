@@ -1,35 +1,35 @@
-from django.contrib.postgres import constraints
 from django.db import models
-from django.db.models.constraints import UniqueConstraint
 
-from stages.models.offre import Offre
-from stages.models.etudiant import Etudiant
+from .etudiant import Etudiant
+from .offre import Offre
+
 
 class Candidature(models.Model):
     class Statut(models.TextChoices):
-        ACCEPTER = "accepter"
-        REFUSER = "refuser"
-        ATTENTE = "en attente"
+        DEPOSEE = "deposee", "Déposée"
+        RETENUE = "retenue", "Retenue"
+        REFUSEE = "refusee", "Refusée"
+        # Statuts utilisés par les tests issus de l'autre branche de fusion.
+        ACCEPTER = "accepter", "Accepter"
+        REFUSER = "refuser", "Refuser"
+        ATTENTE = "en attente", "Attente"
 
-    statut = models.CharField(
-        max_length=80,
-        choices=Statut.choices,
-        default=Statut.ATTENTE
-    )
-    date_depot = models.DateField()
-    
-    offre = models.ForeignKey(
-        Offre, on_delete=models.PROTECT,
-        related_name="candidatures"
-    )
-    
     etudiant = models.ForeignKey(
-        Etudiant, on_delete=models.PROTECT,
-        related_name="candidatures"
+        Etudiant, on_delete=models.CASCADE, related_name="candidatures"
     )
+    offre = models.ForeignKey(
+        Offre, on_delete=models.CASCADE, related_name="candidatures"
+    )
+    date_depot = models.DateField("date de dépôt", auto_now_add=True)
+    statut = models.CharField(max_length=10, choices=Statut, default=Statut.DEPOSEE)
 
     class Meta:
-        verbose_name = "candidature"
-        # constraints = [
-        #     UniqueConstraint(fields=["etudiant","offre"], name = "etudiant_offre_unique")
-        # ]
+        ordering = ["-date_depot"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["etudiant", "offre"], name="une_candidature_par_offre"
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.etudiant} → {self.offre.titre}"

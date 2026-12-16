@@ -1,34 +1,36 @@
 {% load static %}
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="fr">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block titre %} Suivie Stages {% endblock%}</title>
-    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titre %}Suivi des stages{% endblock %} — IFNTI</title>
+    <link rel="stylesheet" href="{% static 'stages/style.css' %}">
   </head>
   <body>
-    <header class="site-header">
-      <nav class="nav">
-        <a href="/" class="logo">Stages</a>
+    <header>
+      <p class="marque">Suivi des stages — IFNTI</p>
+      <nav>
+        <a href="{% url 'stages:liste_offres' %}">Offres</a>
+        <a href="{% url 'stages:liste_entreprises' %}">Entreprises</a>
+        {% if user.is_authenticated %}
+        <form method="POST" action="{% url 'logout' %}">
+          {% csrf_token %}
+          {{ user.username }} <button>Déconnexion</button>
+        </form>
+        {% else %}
+        <a href="{% url 'login' %}">Connexion</a>
+        {% endif %}
 
-        <div class="links">
-          <a href="{% url 'stages:listes_offres' %}">Offres</a>
-          <a href="{% url 'stages:liste_entreprises' %}">Entreprise</a>
-        </div>
-        <div class="user">
-          {% if user.is_authenticated %}
-            <form action="{% url 'logout' %}" method="post">
-              {% csrf_token %}
-              <span>{{ user.username }}</span>
-              <button type="submit" class="btn btn-outline">Déconnexion</button>
-            </form>
-          {% else %}
-            <a href="{% url 'login' %}" class="btn">Connexion</a>
-          {% endif %}
-        </div>
       </nav>
     </header>
-    <main>{% block contenu %}{% endblock %}</main>
+
+    <main>
+      {% block contenu %}{% endblock %}
+    </main>
+
+    <footer>
+      <p>Institut de Formation aux Normes et Technologies de l'Informatique — Sokodé</p>
+    </footer>
   </body>
 </html>

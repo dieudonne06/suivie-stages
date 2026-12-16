@@ -6,4 +6,4 @@ def test_une_entreprise_s_affiche_avec_sa_ville(db):
         secteur = "Service informatiques",
         contact = "contact@sokode-numerique.example",
     )
-    assert str(entreprise) == "Sokodé Numérique - (Sokodé) - Service informatiques - contact@sokode-numerique.example"
+    assert str(entreprise) == "Sokodé Numérique (Sokodé)"

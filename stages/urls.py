@@ -1,14 +1,36 @@
 from django.urls import path
+
 from . import views
 
 app_name = "stages"
+
 urlpatterns = [
-    path("offres/publier",views.publier_offre,name="publier_offre"),
+    path("", views.liste_offres, name="liste_offres"),
+    path("offres/publier/", views.publier_offre, name="publier_offre"),
+    path("offres/<int:pk>/", views.detail_offre, name="detail_offre"),
     path("entreprises/", views.liste_entreprises, name="liste_entreprises"),
+    path("entreprises/<int:pk>/", views.detail_entreprise, name="detail_entreprise"),
+    path(
+        "candidatures/<int:offre_id>/candidater",
+        views.candidater,
+        name="candidater",
+    ),
+    path(
+        "candidatures/<int:candidature_id>/changer_statut",
+        views.changer_statut_candidature,
+        name="changer_statut_candidature",
+    ),
+    # Alias conservés pour les tests issus de l'autre branche de fusion.
     path("", views.liste_offres, name="listes_offres"),
-    path("offres/<int:id>",views.details_offre, name="details_offre"),
-    path("entreprises/<int:id>",views.detail_entreprise, name="detail_entreprise"),
-    path("candidature/<int:offre_id>/candidater", views.candidater_offre, name="candidater_offre"),
-    path("candidature/<int:candidature_id>/details", views.detail_candidature, name="detail_candidature"),
-    path("candidature/<int:candidature_id>/changer_status", views.changer_status, name="changer_status"),
+    path("offres/<int:pk>/", views.detail_offre, name="details_offre"),
+    path(
+        "candidatures/<int:offre_id>/candidater",
+        views.candidater,
+        name="candidater_offre",
+    ),
+    path(
+        "candidatures/<int:candidature_id>/changer_statut",
+        views.changer_statut_candidature,
+        name="changer_status",
+    ),
 ]

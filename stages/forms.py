@@ -1,10 +1,9 @@
 from django import forms
-from django.contrib.admin import widgets
 
-from stages.models.candidature import Candidature
-from .models import Offre
+from .models import Candidature, Offre
+
+
 class OffreForm(forms.ModelForm):
-    template_name = "stages/formulaires/formulaire.html"
     class Meta:
         model = Offre
         fields = (
@@ -15,20 +14,16 @@ class OffreForm(forms.ModelForm):
             "nb_places",
             "competences",
         )
+        widgets = {"competences": forms.CheckboxSelectMultiple()}
+
 
 class CandidatureForm(forms.ModelForm):
     class Meta:
         model = Candidature
-        fields = (
-            "date_depot",
-        )
-        widgets = {
-            "date_depot":forms.SelectDateWidget()
-        }
+        fields = ()
 
-class ChangeCandidatureStatusForm(forms.ModelForm):
+
+class StatutCandidatureForm(forms.ModelForm):
     class Meta:
         model = Candidature
-        fields = (
-            "statut",
-        )
+        fields = ("statut",)

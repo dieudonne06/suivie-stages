@@ -1,48 +1,43 @@
 import datetime
 
-from django.conf.locale import en
 import pytest
-from django.contrib.auth.models import User
-from stages.models import Competence, Entreprise, Etudiant, Offre
-from stages.models.tuteur_entreprise import TuteurEntreprise
 from django.contrib.auth.models import Group, Permission, User
-from stages.models.stage import Stage
 
+from stages.models import Competence, Entreprise, Etudiant, Offre, TuteurEntreprise
 
 
 @pytest.fixture
-def groupe_etudiant(db):
+def groupe_etudiant(db) -> Group:
     groupe = Group.objects.create(name="etudiants")
-    groupe.permissions.set(
-        [
-            Permission.objects.get(codename="add_candidature")
-        ]
-    )
+    groupe.permissions.set([Permission.objects.get(codename="add_candidature")])
+    groupe.save()
     return groupe
+
+
 @pytest.fixture
-def group_tuteur(db):
+def groupe_tuteur(db) -> Group:
     groupe = Group.objects.create(name="tuteurs")
     groupe.permissions.set(
-        [
-            Permission.objects.get(codename="change_candidature"),
-            Permission.objects.get(codename="add_offre")
-        ]
+        Permission.objects.filter(codename__in=["change_candidature", "add_offre"])
     )
+    groupe.save()
     return groupe
 
 
-
 @pytest.fixture
-def entreprise(db):
-    return Entreprise.objects.create(
+def entreprise(db) -> Entreprise:
+    entreprise = Entreprise.objects.create(
         nom="Sokodé Numérique",
         ville="Sokodé",
         secteur="Services informatiques",
         contact="contact@sokode-numerique.example",
     )
+    entreprise.save()
+    return entreprise
+
 
 @pytest.fixture
-def offre(entreprise):
+def offre(entreprise) -> Offre:
     offre = Offre.objects.create(
         entreprise=entreprise,
         titre="Développeur Django junior",
@@ -52,72 +47,70 @@ def offre(entreprise):
         nb_places=2,
     )
     offre.competences.add(Competence.objects.create(libelle="Django"))
+    offre.save()
     return offre
 
 
 @pytest.fixture
-def etudiants(db,groupe_etudiant):
-    donnees = [
-        ("Afi", "Mensah", "F"),
-        ("Kodjo", "Agbeko", "M"),
-        ("Yawa", "Tchalla", "F"),
-    ]
-    liste_etudiants = []
-    for numero, (prenom, nom, sexe) in enumerate(donnees):
-        matricule = f"IF-{numero:03}"
-        email = f"{prenom.lower()}@ifnti.example"
-        user = User.objects.create_user(
-            username=matricule,
-            email=email,
-            password="password123",
-        )
-        liste_etudiants.append(
+def etudiants(db, groupe_etudiant):
+    etudiants = []
+    for numero, (prenom, nom, sexe) in enumerate(
+        [
+            ("Afi", "Mensah", "F"),
+            ("Kodjo", "Agbeko", "M"),
+            ("Yawa", "Tchalla", "F"),
+        ]
+    ):
+        etudiants.append(
             Etudiant.objects.create(
-                user=user,
+                user=User.objects.create_user(username=f"IF--{numero:03}"),
                 nom=nom,
                 prenom=prenom,
                 sexe=sexe,
                 date_naissance=datetime.date(2004, 1, 1),
-                email=email,
-                matricule=matricule,
+                email=f"{prenom.lower()}@ifnti.example",
+                matricule=f"IF-{numero:03}",
                 promotion=2027,
             )
         )
-    groupe_etudiant.user_set.set(etudiant.user for etudiant in liste_etudiants)
-    return liste_etudiants
+
+    groupe_etudiant.user_set.set(etudiant.user for etudiant in etudiants)
+    return etudiants
 
 
 @pytest.fixture
-def tuteur(db,entreprise,group_tuteur):
-    user = User.objects.create_user(username="tuteur", email="tuteur@entreprise.example", password="password123",)
-    group_tuteur.user_set.add(user)
-    return TuteurEntreprise.objects.create(
-        user=user,
-        nom="Tchagba",
-        prenom="Kossi",
+def tuteur(entreprise, groupe_tuteur):
+    tuteur = TuteurEntreprise(
+        user=User.objects.create_user(username="Super tuteur"),
+        entreprise=entreprise,
+        nom="Tuteur",
+        prenom="Abdoul",
         sexe="M",
-        date_naissance=datetime.date(1985, 5, 15),
-        email="tuteur@entreprise.example",
-        entreprise=entreprise
+        date_naissance=datetime.date(1984, 1, 1),
+        email="abdoul@entreprise.example",
     )
+    tuteur.save()
+    groupe_tuteur.user_set.add(tuteur.user)
+    return tuteur
 
 
 @pytest.fixture
-def tuteur_concurrent(db,entreprise, group_tuteur):
+def tuteur_concurrent(db, groupe_tuteur):
     entreprise_concurrente = Entreprise.objects.create(
         nom="Kara Numérique",
         ville="Kara",
         secteur="Services informatiques",
         contact="contact@kara-numerique.example",
     )
-    user = User.objects.create_user(username="tuteur concurrent", email="tuteur_concurrent@entreprise.example", password="password123",)
-    group_tuteur.user_set.add(user)
-    return TuteurEntreprise.objects.create(
-        user= user,
-        nom="dieudonne",
-        prenom="donne",
+    concurrent = TuteurEntreprise(
+        user=User.objects.create_user(username="Super tuteur concurrent"),
+        entreprise=entreprise_concurrente,
+        nom="Tuteur",
+        prenom="Abdoul",
         sexe="M",
-        date_naissance=datetime.date(1985, 5, 15),
-        email="tuteur_concurrent@entreprise.example",
-        entreprise=entreprise_concurrente
+        date_naissance=datetime.date(1984, 1, 1),
+        email="abdoul@entreprise_concurrente.example",
     )
+    concurrent.save()
+    groupe_tuteur.user_set.add(concurrent.user)
+    return concurrent

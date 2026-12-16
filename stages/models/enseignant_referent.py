@@ -1,15 +1,17 @@
-from django.db import models
 from django.conf import settings
-from stages.models.personne import Personne
+from django.db import models
+
+from .personne import Personne
+
 
 class EnseignantReferent(Personne):
-    matricule = models.CharField(max_length=120)
+    """L'enseignant de l'IFNTI qui suit le stage."""
+
     user = models.OneToOneField(
-        settings.AUTH_USER_MODEL, 
-        on_delete=models.PROTECT,
-        null=False
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=False
     )
-    
-    class Meta:
+    matricule = models.CharField(max_length=120)
+
+    class Meta(Personne.Meta):
         verbose_name = "enseignant référent"
         verbose_name_plural = "enseignants référents"
