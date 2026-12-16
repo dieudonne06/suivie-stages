@@ -1,31 +1,35 @@
+from django.contrib.postgres import constraints
 from django.db import models
+from django.db.models.constraints import UniqueConstraint
 
-from .etudiant import Etudiant
-from .offre import Offre
-
+from stages.models.offre import Offre
+from stages.models.etudiant import Etudiant
 
 class Candidature(models.Model):
     class Statut(models.TextChoices):
-        DEPOSEE = "deposee", "Déposée"
-        RETENUE = "retenue", "Retenue"
-        REFUSEE = "refusee", "Refusée"
+        ACCEPTER = "accepter"
+        REFUSER = "refuser"
+        ATTENTE = "en attente"
 
-    etudiant = models.ForeignKey(
-        Etudiant, on_delete=models.CASCADE, related_name="candidatures"
+    statut = models.CharField(
+        max_length=80,
+        choices=Statut.choices,
+        default=Statut.ATTENTE
     )
+    date_depot = models.DateField()
+    
     offre = models.ForeignKey(
-        Offre, on_delete=models.CASCADE, related_name="candidatures"
+        Offre, on_delete=models.PROTECT,
+        related_name="candidatures"
     )
-    date_depot = models.DateField("date de dépôt", auto_now_add=True)
-    statut = models.CharField(max_length=10, choices=Statut, default=Statut.DEPOSEE)
+    
+    etudiant = models.ForeignKey(
+        Etudiant, on_delete=models.PROTECT,
+        related_name="candidatures"
+    )
 
     class Meta:
-        ordering = ["-date_depot"]
-        constraints = [
-            models.UniqueConstraint(
-                fields=["etudiant", "offre"], name="une_candidature_par_offre"
-            ),
-        ]
-
-    def __str__(self):
-        return f"{self.etudiant} → {self.offre.titre}"
+        verbose_name = "candidature"
+        # constraints = [
+        #     UniqueConstraint(fields=["etudiant","offre"], name = "etudiant_offre_unique")
+        # ]

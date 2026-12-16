@@ -1,26 +1,41 @@
-{% extends "stages/base.html" %}
-
-{% block titre %}{{ entreprise.nom }}{% endblock %}
-
+{% extends 'stages/base.html' %} 
+{% block titre %} Détails d'une entreprise 
+{% endblock titre %} 
 {% block contenu %}
-  <h1>{{ entreprise.nom }}</h1>
+<div class="entreprise-container">
+  <p class="page-title">Détail d'une entreprise</p>
 
-  <p class="chapeau">{{ entreprise.secteur }} — {{ entreprise.ville }}</p>
+  <div class="entreprise-card">
+    <h2>{{ entreprise.nom}}</h2>
 
-  <h2>Offres publiées</h2>
-  <ul>
-    {% for offre in offres %}
-      <li>
-        <a href="{% url 'stages:detail_offre' offre.pk %}">{{ offre.titre }}</a>
-        — {{ offre.nb_places }} place{{ offre.nb_places|pluralize }}
-        {% for competence in offre.competences.all %}
-          <span class="etiquette">{{ competence.libelle }}</span>
-        {% endfor %}
-      </li>
-    {% empty %}
-      <li class="discret">Cette entreprise n'a publié aucune offre.</li>
-    {% endfor %}
-  </ul>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="label">Ville</span>
+        {{ entreprise.ville }}
+      </div>
 
-  <p><a href="{% url 'stages:liste_entreprises' %}">Retour aux entreprises</a></p>
-{% endblock %}
+      <div class="info-item">
+        <span class="label">Secteur</span>
+        <span class="valeur">{{ entreprise.secteur}}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="label">Contact</span>
+        <span class="valeur">{{ entreprise.contact }}</span>
+      </div>
+      <div class="info-item">
+        <span class="label">Offres</span>
+        <ul>
+          {% for offre in offres %}
+            <li><a href="{% url 'stages:details_offre' offre.id %}">
+                <span class="valeur">{{ offre.titre }}</span>
+            </a>
+          </li><br>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <a href="javascript:history.back()" class="btn-retour">← Retour</a>
+  </div>
+</div>
+{% endblock contenu %}
