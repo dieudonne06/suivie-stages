@@ -4,6 +4,7 @@ from django.contrib.admin import widgets
 from stages.models.candidature import Candidature
 from .models import Offre
 class OffreForm(forms.ModelForm):
+    template_name = "stages/formulaires/formulaire.html"
     class Meta:
         model = Offre
         fields = (
